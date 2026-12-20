@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>한국수어–ASL 두 단어 번역기</title><link rel="stylesheet" href="./style.css"></head>
+<body>
+<main class="container">
+  <header><h1>한국수어–ASL 두 단어 번역기</h1><p>브라우저에서만 동작하는 정확도가 제한된 시연용 프로토타입입니다. 인식 대상은 네 동작(한국수어 안녕·고마워, ASL HELLO·THANK-YOU)뿐입니다.</p><p class="notice">시작하기 전에 상체와 양손이 화면에 보이게 하고 밝은 곳에서 사용하세요.</p></header>
+  <section class="privacy">카메라 영상은 서버로 전송되지 않고 기기 안에서만 처리됩니다.</section>
+  <div id="status" class="status">카메라를 시작하면 모델을 불러옵니다.</div>
+  <section class="grid">
+    <div class="panel"><h2>카메라</h2><div class="camera"><video id="camera" autoplay muted playsinline></video><canvas id="landmarks"></canvas></div><div class="controls"><button id="cameraBtn">카메라 시작</button><button id="translateBtn" disabled>인식 시작</button></div></div>
+    <div class="panel result"><h2>번역 결과</h2><video id="resultVideo" controls playsinline></video><p>영상 출처: 국립국어원 한국수어사전, ASL-LEX.org. 비영리 학습·연구 목적</p><div id="recognition">아직 인식 결과가 없습니다.</div><button id="playBtn" hidden>재생</button></div>
+  </section>
+  <section class="panel"><h2>설정</h2><label><input id="mirrorCompare" type="checkbox"> 좌우 반전해서 비교</label><label>판정 임계값 조정 <input id="thresholdScale" type="range" min="0.5" max="2" step="0.05" value="1"> <span id="thresholdValue">1.00배</span></label></section>
+  <section class="panel"><h2>내 동작 추가</h2><div class="sample-row"><select id="sampleClass"><option value="ksl_hello">한국수어 안녕</option><option value="ksl_thanks">한국수어 고마워</option><option value="asl_hello">ASL HELLO</option><option value="asl_thanks">ASL THANK-YOU</option></select><button id="sampleBtn" disabled>3초 후 2초 녹화</button><button id="resetBtn">내 샘플 초기화</button></div><div id="sampleCounts"></div></section>
+  <section class="panel"><h2>공식 영상 템플릿</h2><p>videos 폴더의 원본 영상을 화면에 보이지 않게 분석해 좌표 템플릿만 만듭니다. 영상 자체는 편집하지 않습니다.</p><button id="generateBtn">공식 영상에서 템플릿 만들기</button><button id="exportBtn">default_templates.json 내보내기</button><input id="importInput" type="file" accept="application/json"><div id="templateStatus"></div></section>
+  <section class="panel"><h2>자체 검증</h2><button id="validateBtn">자체 검증</button><div id="validation"></div></section>
+</main><script type="module" src="./app.js"></script></body></html>
